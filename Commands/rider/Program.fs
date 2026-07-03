@@ -138,7 +138,9 @@ module SolutionLocator =
 
             match solutionFiles with
             | [||] ->
-                AnsiConsole.MarkupLineInterpolated($"No solution files found in the current directory.")
+                AnsiConsole.MarkupLineInterpolated(
+                    $"No solution files found in the current directory ({currentDirectory})."
+                )
 
                 match AnsiConsole.Confirm("Do you want to open the current directory in Rider ?") with
                 | true -> Environment.CurrentDirectory
