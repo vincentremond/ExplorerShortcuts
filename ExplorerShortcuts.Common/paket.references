@@ -2,3 +2,5 @@ FSharp.Core
 FSharp.Data.LiteralProviders
 Spectre.Console
 Vanara.PInvoke.User32
+Pinicola.FSharp.SpectreConsole
+Pinicola.FSharp

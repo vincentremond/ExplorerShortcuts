@@ -2,6 +2,8 @@ source https://api.nuget.org/v3/index.json
 
 storage: none
 framework: auto-detect
+git https://github.com/vincentremond/Pinicola.FSharp.git main build: "dotnet pack -o nupkg", Packages: /nupkg/
+
 nuget FParsec
 nuget FSharp.Core
 nuget FSharp.Data.LiteralProviders
@@ -17,3 +19,5 @@ nuget NUnit
 nuget NUnit.Analyzers
 nuget NUnit3TestAdapter
 nuget FsUnit
+nuget Pinicola.FSharp
+nuget Pinicola.FSharp.SpectreConsole
