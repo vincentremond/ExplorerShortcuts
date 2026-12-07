@@ -172,6 +172,6 @@ NUGET
       Spectre.Console (>= 0.57.2)
 GIT
   remote: https://github.com/vincentremond/Pinicola.FSharp.git
-     (20fa06b7fcef4946b8c2ec2b427c3cce476e67c5)
+     (09d7f44a07f012d0de1604e35cf04a0f3dbc84fa)
       build: dotnet pack -o nupkg
       path: /nupkg/

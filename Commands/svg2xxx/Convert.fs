@@ -1,4 +1,4 @@
-﻿namespace svg2xxx
+namespace svg2xxx
 
 open System
 open System.IO

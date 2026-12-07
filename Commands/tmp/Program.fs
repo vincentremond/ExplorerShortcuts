@@ -34,6 +34,7 @@ type Editor =
 
 type PromptResult = {
     Subject: string
+    CreateGitRepository: bool
     CreateDotnetProject: Maybe<DotnetProjectLanguage * bool>
     Location: Location
     Editor: Editor
@@ -79,6 +80,12 @@ let displayPrompt () =
 
     let subject = AnsiConsole.Ask<string>("What are you working on today?")
 
+    let createGitRepository =
+        select "Create a git repository ?" [
+            true
+            false
+        ]
+
     let createDotnetProject =
         select "Create a new .NET project ?" [
             No
@@ -113,6 +120,7 @@ let displayPrompt () =
 
     {
         Subject = subject
+        CreateGitRepository = createGitRepository
         CreateDotnetProject = createDotnetProject
         Location = location
         Editor = editor
@@ -186,6 +194,35 @@ let main _ =
 
     File.writeAllText workspaceFile workspaceContents
     File.hide workspaceFile
+
+    if promptResult.CreateGitRepository then
+        Rule() |> Rule.withTitle "Create a git repository" |> AnsiConsole.write
+
+        let git = Where.findInPath "git"
+
+        let runGit (args: string list) =
+            let gitStartInfo =
+                ProcessStartInfo(git.FullName, args, WorkingDirectory = newTmpFolder)
+
+            use gitProcess = Process.Start(gitStartInfo)
+            gitProcess.WaitForExit()
+
+            if gitProcess.ExitCode <> 0 then
+                let formattedArgs = String.concat " " args
+                failwith $"git {formattedArgs} failed with exit code {gitProcess.ExitCode}"
+
+        runGit [ "init" ]
+
+        runGit [
+            "add"
+            "--all"
+        ]
+
+        runGit [
+            "commit"
+            "-m"
+            "Initial commit"
+        ]
 
     let editorExecutable =
         match promptResult.Editor with
