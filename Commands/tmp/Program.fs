@@ -190,7 +190,7 @@ let main _ =
         |}
         |> (fun x -> JsonConvert.SerializeObject(x, Formatting.Indented))
 
-    let workspaceFile = newTmpFolder </> $"_{fixedName}_.code-workspace"
+    let workspaceFile = newTmpFolder </> $".{fixedName}.code-workspace"
 
     File.writeAllText workspaceFile workspaceContents
     File.hide workspaceFile
